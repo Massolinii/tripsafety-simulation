@@ -8,3 +8,10 @@ import './style.css'
 
 createApp(App).use(createPinia()).mount('#app')
 sign()
+
+// Count only visits to the standalone portfolio page.
+if (location.origin === 'https://massolinii.it' && window.self === window.top) {
+  const analytics = document.createElement('script')
+  analytics.src = '/_vercel/insights/script.js'
+  document.head.appendChild(analytics)
+}
