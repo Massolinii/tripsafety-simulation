@@ -5,7 +5,7 @@ import { advance as advanceDay, createDay, act as actOn, DAY_SECONDS, describe, 
 import { lineFor, MOODS, type Beat, type Mood } from '../story'
 
 /** What just happened to somebody, floating over the map for a moment. */
-export interface Pop { id: number; person: PersonId; icon: IconName; text: string; age: number }
+export interface Pop { id: number; person: PersonId; icon: IconName | 'thumbDown'; text: string; age: number }
 const POP_SECONDS = 1.5
 /** With so few seconds left, everything about a request turns red and shakes. */
 const HURRY_SECONDS = 8
@@ -64,7 +64,8 @@ export const useDay = defineStore('day', () => {
     courses: day.taught,
   }))
 
-  function pop(person: PersonId, icon: IconName, text: string) {
+  function pop(person: PersonId, icon: Pop['icon'], text: string) {
+    pops.value = pops.value.filter(item => item.person !== person)
     pops.value.push({ id: ++lastPop, person, icon, text, age: 0 })
   }
   function show(line: { text: string; mood: Mood }, seconds: number) {
@@ -118,7 +119,7 @@ export const useDay = defineStore('day', () => {
       const { name } = day.people[person]
       if (kind === 'called') tell(called === 'trips' ? 'trip' : called === 'alerts' ? 'alert' : 'help')
       else if (kind === 'missed') {
-        pop(person, 'heart', '-1')
+        pop(person, 'thumbDown', '-1')
         tell('late', { name }, `Too late for ${name}!`)
       } else if (skill) {
         pop(person, SKILL_ICONS[skill], 'New skill!')
@@ -145,7 +146,7 @@ export const useDay = defineStore('day', () => {
     if (!current || !action || action.done || paused.value || action.label === current.mistake?.label) return
     const answer = current.problem === 'trip' ? tripAnswer(day, current) : undefined
     const points = actOn(day, current.id, index)
-    pop(current.person, points ? action.icon : 'heart', points ? `+${points}` : '-1')
+    pop(current.person, points ? 'thumb' : 'thumbDown', points ? `+${points}` : '-1')
     if (!points) return
     const { name, journey } = day.people[current.person]
     const beat: Beat = answer === 'learn' ? 'course' : answer ?? (toolFor(current.problem) === 'alerts' ? 'safe' : 'helped')

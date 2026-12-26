@@ -28,7 +28,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 <template>
   <main class="console grid h-dvh min-h-[34rem] grid-rows-[auto_minmax(0,1fr)_auto]">
     <header class="flex h-11 items-center justify-between gap-2 px-1 lg:h-13 lg:px-2">
-      <p class="flex items-center gap-2 whitespace-nowrap text-2xl leading-none lg:gap-4 lg:text-3xl lg:leading-none">{{ NAME.first }}<span class="bg-sun px-2 max-[350px]:hidden py-1 text-xl leading-none text-deep">{{ NAME.second }}</span></p>
+      <p class="whitespace-nowrap text-2xl leading-none lg:text-3xl">{{ NAME.title }}</p>
       <ToolBelt v-if="store.day.phase !== 'intro'" />
     </header>
 

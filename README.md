@@ -1,10 +1,12 @@
-# TripSafety Simulation
+# Panic Passport
+
+*Bon Voyage!*
 
 Seven people are travelling for work. You have 90 seconds to get them through the day.
 
-**[Play TripSafety](https://massolinii.it/projects/tripsafety/)**
+**[Play Panic Passport](https://massolinii.it/projects/tripsafety/)**
 
-[![The team roster, travel map and an incoming request in TripSafety](public/preview.png)](https://massolinii.it/projects/tripsafety/)
+[![The team roster, travel map and an incoming request in Panic Passport](public/preview.png)](https://massolinii.it/projects/tripsafety/)
 
 I worked on the frontend of a private travel safety platform. I wanted to show what it feels like to use it without sharing client data or screenshots. So I turned a shift into a game. The people and places are fictional. I added the lava.
 

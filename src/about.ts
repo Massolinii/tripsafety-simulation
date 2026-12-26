@@ -1,5 +1,5 @@
 /** The name of the game. The page title in index.html is the only other place that has it. */
-export const NAME = { first: 'TripSafety', second: 'Simulation', about: 'A pixel art game about keeping business travellers safe' }
+export const NAME = { title: 'Panic Passport', subtitle: 'Bon Voyage!', about: 'A pixel art game about keeping business travellers safe' }
 
 export const AUTHOR = { name: 'Massimiliano Esposito', nick: 'massolinii', site: 'https://massolinii.it', code: 'https://github.com/Massolinii/tripsafety-simulation' }
 
