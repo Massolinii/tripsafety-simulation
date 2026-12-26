@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  #   #  ####
+  ## ##  #
+  # # #  ###    Massimiliano Esposito
+  #   #  #      https://massolinii.it
+  #   #  ####
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A small pixel art game: look after seven people who travel for work, for one busy day. Everything in it is made up." />
+    <meta name="author" content="Massimiliano Esposito" />
+    <link rel="author" href="https://massolinii.it" />
+    <link rel="canonical" href="https://massolinii.it/projects/tripsafety/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://massolinii.it/projects/tripsafety/" />
+    <meta property="og:title" content="TripSafety Simulation | Massimiliano Esposito" />
+    <meta property="og:description" content="A pixel art game about keeping business travellers safe. One day, seven people, three hearts." />
+    <meta property="og:image" content="https://massolinii.it/projects/tripsafety/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A pixel art map with two continents and an island, a team of seven people, and a list of actions to choose from." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0e1330" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>TripSafety Simulation</title>
+    <!-- Only the portfolio host collects page views. Keep previews and embeds independent. -->
+    <script>
+      if (location.origin === 'https://massolinii.it' && window.self === window.top) {
+        const analytics = document.createElement('script')
+        analytics.src = '/_vercel/insights/script.js'
+        document.head.appendChild(analytics)
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

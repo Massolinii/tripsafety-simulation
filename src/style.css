@@ -1,0 +1,112 @@
+/* TripSafety Simulation, drawn and coded by Massimiliano Esposito. */
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Jersey 20', monospace;
+  --color-sea: #151d47;
+  --color-deep: #0e1330;
+  --color-line: #34407c;
+  --color-ice: #b4cdfb;
+  --color-mint: #84e7bf;
+  --color-sun: #ffcf57;
+  --color-coral: #ff8d7f;
+}
+
+/* The palette of the game for Pixel Objects. It is always evening on the map, so the lights are on. */
+:root {
+  --px: 2px;
+  --px-ink: #10142f;
+  --px-text: #b4cdfb;
+  --px-paper: #f4f6ff;
+  --px-paper-shade: #b4c3f3;
+  --px-wood: #b08cf0;
+  --px-wood-shade: #5a4670;
+  --px-accent: #dc5d72;
+  --px-accent-light: #ff8d7f;
+  --px-yellow: #ffcf57;
+  --px-blue: #5f7fdc;
+  --px-leaf: #4fb596;
+  --px-glass: var(--px-yellow);
+  --px-night: 1;
+}
+/* On the dark panels wood must be lighter than on the map. */
+px-icon { --px-wood-shade: #d8913a; }
+
+@layer base {
+  html { background: #3a4892; color: #fff; color-scheme: dark; }
+  body { margin: 0; font-size: 22px; line-height: 1.1; }
+  h1, h2, h3 { font-weight: 400; }
+  button { cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+}
+
+@layer components {
+  /* A frame with cut corners, like the windows of an old console game. */
+  .frame {
+    --edge: var(--color-ice);
+    margin: 4px;
+    background: var(--color-sea);
+    box-shadow: 0 -4px var(--edge), 0 4px var(--edge), -4px 0 var(--edge), 4px 0 var(--edge), 0 10px 0 -2px rgb(8 11 32 / 0.45);
+  }
+  /* The case around the game, like a handheld console. */
+  .console {
+    padding: 0 10px;
+    background: #3a4892;
+    box-shadow: inset 0 0 0 4px var(--color-deep), inset 0 8px #6f80cf, inset 8px 0 #5566b4, inset -8px 0 #2a3676, inset 0 -8px #2a3676;
+  }
+  .screen { box-shadow: 0 0 0 4px var(--color-deep); }
+  .screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 4px var(--color-ice);
+  }
+  .btn { --edge: #6f80cf; background: #2a3676; }
+  .btn:enabled:hover, a.btn:hover { --edge: #fff; background: #3a4892; }
+  .btn:enabled:active, a.btn:active { translate: 0 2px; }
+  .btn:disabled { --edge: var(--color-line); background: var(--color-deep); color: #7f8cc9; cursor: not-allowed; }
+  .btn:disabled px-icon { opacity: 0.55; }
+  .glow { --edge: var(--color-sun); }
+  .btn-main { --edge: #d6fff0; background: var(--color-mint); color: var(--color-deep); }
+  .btn-main:enabled:hover, a.btn-main:hover { background: #a9f3d5; }
+  /* The square behind a face or an icon. */
+  .tile { display: grid; place-items: center; background: #5a68b8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fall { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hop { animation: hop 0.9s steps(2, jump-none) infinite; }
+  @keyframes hop { 50% { translate: 0 -6px; } }
+  /* A new request: it falls in, and rings spread around it. */
+  .drop { animation: drop 0.5s steps(10); }
+  @keyframes drop { from { opacity: 0; translate: 0 -48px; } 55% { opacity: 1; translate: 0 0; } 75% { translate: 0 -10px; } }
+  .ring { animation: ring 0.8s steps(8) 3; }
+  @keyframes ring { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 2.8; } }
+  /* Hurry! */
+  .alarm { animation: alarm 0.5s steps(2, jump-none) infinite; }
+  @keyframes alarm { 50% { filter: brightness(1.25); } }
+  .flash { animation: flash 0.5s steps(2, jump-none) infinite; }
+  @keyframes flash { 50% { background-color: #fff; } }
+  .tremble { animation: tremble 0.3s steps(4) infinite; }
+  @keyframes tremble { 25% { translate: -3px 0; } 75% { translate: 3px 0; } }
+  .blink { animation: blink 1.2s steps(1) infinite; }
+  @keyframes blink { 70% { opacity: 0.35; } }
+  .arrive { animation: arrive 0.2s steps(4); }
+  @keyframes arrive { from { opacity: 0; translate: 0 12px; } }
+  .glow { animation: glow 0.6s steps(2, jump-none) infinite; }
+  @keyframes glow { 50% { background: #5a68b8; } }
+  .float { animation: float 1.4s steps(10) forwards; }
+  @keyframes float { 80% { opacity: 1; } to { opacity: 0; translate: 0 -40px; } }
+  .fall { animation: fall 2s linear infinite; }
+  @keyframes fall { from { translate: 0 -12px; } to { translate: 0 90px; } }
+  .cheer { animation: cheer 0.6s steps(3) infinite alternate; }
+  @keyframes cheer { from { translate: 0 0; } to { translate: 0 -8px; } }
+  .stamp { animation: stamp 0.25s steps(4); }
+  @keyframes stamp { from { scale: 2.6; opacity: 0; } }
+  .shake { animation: shake 0.3s steps(6); }
+  @keyframes shake { 25% { translate: -6px 0; } 75% { translate: 6px 0; } }
+}
