@@ -16,7 +16,7 @@
   "dependencies": {
     "@fontsource/jersey-20": "^5.3.1",
     "pinia": "^4.1.1",
-    "pixel-objects": "^0.1.0",
+    "pixel-objects": "0.1.1",
     "vue": "^3.5.48"
   },
   "devDependencies": {
